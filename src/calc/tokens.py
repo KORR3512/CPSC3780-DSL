@@ -28,7 +28,6 @@ class TokenType(Enum):
     DEVEN = auto()
     AYE = auto()
     NAY = auto()
-    ASIDE = auto()
     SHOULD_IT_BE_SO = auto()
     LEST_IT_BE = auto()
     YEA_THOUGH = auto()
@@ -44,6 +43,13 @@ class TokenType(Enum):
     SCROLL = auto()
     RUNE = auto()
 
+    LPAREN = auto()
+    RPAREN = auto()
+    LBRACE = auto()
+    RBRACE = auto()
+    COMMA = auto()
+    SEMICOLON = auto()
+    MINUS = auto()
 
 
 @dataclass(frozen=True)

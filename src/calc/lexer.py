@@ -7,38 +7,43 @@ from .tokens import Token, TokenType
 
 ## Keywords and the token type each one produces.
 KEYWORDS = {
-    "behold": TokenType.BEHOLD
-    "aye": TokenType.AYE
-    "nay": TokenType.NAY
-    "aside": TokenType.ASIDE
-    "should_it_be_so": TokenType.SHOULD_IT_BE_SO
-    "lest_it_be": TokenType.LEST_IT_BE
-    "yea_though": TokenType.YEA_THOUGH
-    "should_it_be": TokenType.SHOULD_IT_BE
-    "should_it_not_be": TokenType.SHOULD_IT_NOT_BE
-    "is_superior_to": TokenType.IS_SUPERIOR_TO
-    "is_inferior_to": TokenType.IS_INFERIOR_TO
-    "may_be_inferior_to": TokenType.MAY_BE_INFERIOR_TO
-    "may_be_superior_to": TokenType.MAY_BE_SUPERIOR_TO
-    "by_order_of_the_king": TokenType.BY_ORDER_OF_THE_KING
-    "render": TokenType.RENDER
-    "count": TokenType.COUNT
-    "scroll": TokenType.SCROLL
+    "behold": TokenType.BEHOLD,
+    "shall be": TokenType.SHALL_BE,
+    "Hearye": TokenType.HEARYE,
+    "giveth": TokenType.GIVETH,
+    "taketh": TokenType.TAKETH,
+    "multiplien": TokenType.MULTIPLIEN,
+    "aye": TokenType.AYE,
+    "nay": TokenType.NAY,
+    "should_it_be_so": TokenType.SHOULD_IT_BE_SO,
+    "lest_it_be": TokenType.LEST_IT_BE,
+    "yea_though": TokenType.YEA_THOUGH,
+    "should_it_be": TokenType.SHOULD_IT_BE,
+    "should_it_not_be": TokenType.SHOULD_IT_NOT_BE,
+    "is_superior_to": TokenType.IS_SUPERIOR_TO,
+    "is_inferior_to": TokenType.IS_INFERIOR_TO,
+    "may_be_inferior_to": TokenType.MAY_BE_INFERIOR_TO,
+    "may_be_superior_to": TokenType.MAY_BE_SUPERIOR_TO,
+    "by_order_of_the_king": TokenType.BY_ORDER_OF_THE_KING,
+    "render": TokenType.RENDER,
+    "count": TokenType.COUNT,
+    "scroll": TokenType.SCROLL,
     "rune": TokenType.RUNE
     }
 
 ## Single-character symbols and the token type each one produces.
 SYMBOLS = {
-    "+": TokenType.PLUS,
+    #"+": TokenType.PLUS,
     "-": TokenType.MINUS,
-    "*": TokenType.STAR,
-    "/": TokenType.SLASH,
-    "=": TokenType.EQUALS,
+    #"*": TokenType.STAR,
+    #"/": TokenType.SLASH,
+    #"=": TokenType.EQUALS,
     "(": TokenType.LPAREN,
     ")": TokenType.RPAREN,
     ";": TokenType.SEMICOLON,
     "{": TokenType.LBRACE,
-    "}": TokenType.RBRACE
+    "}": TokenType.RBRACE,
+    ",": TokenType.COMMA
 }
 
 
@@ -66,7 +71,7 @@ class Lexer:
 
             if c.isspace():
                 self._pos += 1
-            elif c == "#":  # comment: skip to end of line
+            elif c == "aside":  # comment: skip to end of line
                 while (self._pos < len(self._src)
                        and self._src[self._pos] != "\n"):
                     self._pos += 1
