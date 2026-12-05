@@ -6,48 +6,83 @@ This is a medieval themed programming language, where along with having to follo
 
 
 Language Grammar:
-Program = { Function_declaration, Statement } ; 
+Program = { Function_declaration | Statement } ; 
 
-Statement = declaration | assignment | print|  While_loop| Function_call| If_statement | Return ;
+Statement = 
+	declaration | 
+	assignment | 
+	print |  
+	While_loop | 
+	Function_call | 
+	If_statement | 
+	Return ;
 
-Declaration = “behold”, type, identifier, “shall be”, expression, “;” ;
-Create a variable with a name and type, if a variable of the same type and name already exists, results in an error. Declared variables must have initial values
-Assignment = identifier, “shall be”, Expression, “;” ;
+Declaration = “behold”, Type, Identifier, “shall_be”, Expression, “;” ;
+Create a variable with a name and Type, if a variable of the same Type and name already exists, results in an error. Declared variables must have initial values
+
+Assignment = Identifier, “shall_be”, Expression, “;” ;
 Assign a value to a variable, variable must already exist otherwise it’d be a declaration. 
+
 Print = “Hearye”, Expression, “;” ;
-Print an expression, will print evaluated expressions if they are not enclosed in “”, ex. Hearye “2 + 2”; prints “2 + 2”, Hearye 2 + 2; prints “4”
-Expression = Term {(“giveth” | “taketh”), Term} ; giveth is add, taketh is subtract
+Print an Expression, will print evaluated Expressions if they are not enclosed in “”, ex. Hearye “2 + 2”; prints “2 + 2”, Hearye 2 + 2; prints “4”
+
+Expression = Term {(“giveth” | “taketh”), Term} ; giveth is add, taketh is subtract.
+
 Term and factor create our precedence, factor is deeper and has multiplication and division, meaning multiplication and division take higher precedence over addition and subtraction
-Term = factor {(“multiplien” | “deven”), Factor} ;   multiplien is multiply, deven is divide
+Term = factor {(“multiplien” | “deven”), Factor} ; multiplien is multiply, deven is divide
 
-Factor = boolean | number | identifier | "(", expression, ")" | string | "-", factor | Function_call ; 
+Factor = 
+	boolean | 
+	number | 
+	Identifier | 
+	"(", Expression, ")" | 
+	string | 
+	"-", factor | 
+	Function_call ;
 
-identifier = letter, { letter | digit | "_" } ;
+Identifier = letter, { letter | digit | "_" } ;
 
-number = digit, { digit } ; 
+number = digit, { digit } ;
 
-comment = "aside", { any character except newline } ; 
+comment = "aside", { any character except newline } ;
 
- If_Statement = “Should it be so”,  (comparison | expression), “{“ statement, {statement}, “}” [“Lest it be”, “{“, statement, {statement}, “}”] ;
-None false expression evaluate to true
-While_loop = “yea though”, (comparison | expression), “{“, statement, {statement}, “}”, “shall be” ; 
+If_Statement = “Should_it_be_so”,  (Condition | Expression), “{“ statement, {statement}, “}” [“Lest it be”, “{“, statement, {statement}, “}”] ;
+None false Expression evaluate to true
 
+While_loop = “yea_though”, (Condition | Expression), “{“, statement, {statement}, “}”, “shall_be” ; 
 
-comparison = expression, (“should it be” | “should it not be” | “is superior to” | “is inferior to” | “may be inferior to” | “may be superior to”), expression ;
+Condition = Expression, [comparison_operator, Expression] ;
+
+comparison_operator = 
+	“should_it_be” | 
+	“should_it_not_be” | 
+	“is_superior_to” | 
+	“is_inferior_to” | 
+	“may_b_inferior_to” | 
+	“may_be_superior_to” ;
 L-R: ==, !=, >, <, <=, >=
-boolean = “Aye” | “Nay” ; L-R: True, false
 
-Function_declaration = “By order of the king”, type, identifier, “(“, [parameterlist], “)”, “{“, {statement}, [Return, expression, “;”] “}” ;
+comparison = Expression, comparison_operator, Expression ;
+boolean = “aye” | “nay” ; L-R: true, false
 
-Function_call = identifier, “(“, [Argumentlist], “)” “;” ;
+Function_declaration = “By_order_of_the_king”, Type, Identifier, “(“, [Parameter_list], “)”, “{“, statement, {statement}, Return “}” ;
 
-parameterlist = identifier, {“,” identifier} ;
+Function_call = Identifier, “(“, [Argumentlist], “)” ;
 
-Argumentlist = expression, {“,” expression} ;
+Function_call_statement = Function_call, ";" ;
 
-Return = “render”, expression “;” ;
+Parameter_list = Type, Identifier, {",", Type, Identifier} 
 
-Type = “count” | “scroll” | boolean | “rune” ; L-R: int, string, boolean, char.
+Argumentlist = Expression, {“,” Expression} ;
+
+Return = “render”, Expression “;” ;
+
+Type = 
+	“count” | 
+	“scroll” | 
+	"bool" | 
+	“rune” ;
+L-R: int, string, boolean, char.
 
 Precedence and associativity:
 Multiplication division takes precedence over addition and subtraction, the language is left associative, so if two operations have the same precedence then it is evaluated left to right. 
@@ -60,25 +95,30 @@ Global variables can be accessed by all functions
 
 Otherwise, functions only have access to variables passed through their parameters or declared within the function itself. 
 
+Function return:
+
+Due to the grammar of a function, the return statement must always appear at the end of a function.
+It cannot appear in a earlier if statement.
 
 Sample Code:
 Hello world:
-By order of the king main(){
+By_order_of_the_king count main(){
 Hearye “Hello world”;
 Render 0; }
 
 Expected output: “Hello world”
 
 Factorial:
-By order of the king factorial(n){
-	Should it be so n may be inferior to 1 {
+By_order_of_the_king_factorial(n){
+	Should_it_be_so n may_be_inferior_to 1 {
 		Render 1;}
-	Lest it be {
+	Lest_it_be {
 		Render n multiplien factorial(n taketh 1);
+	}
 }
-By Order of the king main ()
+By_order_of_the_king count main ()
 {
-behold fact shall be factorial(5);
+behold fact shall_be factorial(5);
 Hearye fact
 Render 0;
 }
