@@ -37,6 +37,8 @@ SYMBOLS = {
     "(": TokenType.LPAREN,
     ")": TokenType.RPAREN,
     ";": TokenType.SEMICOLON,
+    "{": TokenType.LBRACE,
+    "}": TokenType.RBRACE
 }
 
 

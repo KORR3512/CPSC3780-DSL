@@ -12,6 +12,13 @@ from enum import Enum, auto
 class TokenType(Enum):
     """! @brief The kinds of token the lexer can produce."""
 
+    NUMBER = auto()
+    STRING = auto()
+
+    IDENTIFIER = auto()
+
+    END_OF_FILE = auto()
+
     BEHOLD = auto()
     SHALL_BE = auto()
     HEARYE = auto()
