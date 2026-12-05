@@ -12,19 +12,31 @@ from enum import Enum, auto
 class TokenType(Enum):
     """! @brief The kinds of token the lexer can produce."""
 
-    NUMBER = auto()       ##< integer literal, e.g. 42
-    IDENTIFIER = auto()   ##< variable name, e.g. width
-    LET = auto()          ##< keyword "let"
-    PRINT = auto()        ##< keyword "print"
-    PLUS = auto()         ##< "+"
-    MINUS = auto()        ##< "-"
-    STAR = auto()         ##< "*"
-    SLASH = auto()        ##< "/"
-    EQUALS = auto()       ##< "="
-    LPAREN = auto()       ##< "("
-    RPAREN = auto()       ##< ")"
-    SEMICOLON = auto()    ##< ";"
-    END_OF_FILE = auto()  ##< marks the end of the token stream
+    BEHOLD = auto()
+    SHALL_BE = auto()
+    HEARYE = auto()
+    GIVETH = auto()
+    TAKETH = auto()
+    MULTIPLIEN = auto()
+    DEVEN = auto()
+    AYE = auto()
+    NAY = auto()
+    ASIDE = auto()
+    SHOULD_IT_BE_SO = auto()
+    LEST_IT_BE = auto()
+    YEA_THOUGH = auto()
+    SHOULD_IT_BE = auto()
+    SHOULD_IT_NOT_BE = auto()
+    IS_SUPERIOR_TO = auto()
+    IS_INFERIOR_TO = auto()
+    MAY_BE_INFERIOR_TO = auto()
+    MAY_BE_SUPERIOR_TO = auto()
+    BY_ORDER_OF_THE_KING = auto()
+    RENDER = auto()
+    COUNT = auto()
+    SCROLL = auto()
+    RUNE = auto()
+
 
 
 @dataclass(frozen=True)

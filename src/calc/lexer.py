@@ -6,7 +6,26 @@ from .calc_error import CalcError
 from .tokens import Token, TokenType
 
 ## Keywords and the token type each one produces.
-KEYWORDS = {"let": TokenType.LET, "print": TokenType.PRINT}
+KEYWORDS = {
+    "behold": TokenType.BEHOLD
+    "aye": TokenType.AYE
+    "nay": TokenType.NAY
+    "aside": TokenType.ASIDE
+    "should_it_be_so": TokenType.SHOULD_IT_BE_SO
+    "lest_it_be": TokenType.LEST_IT_BE
+    "yea_though": TokenType.YEA_THOUGH
+    "should_it_be": TokenType.SHOULD_IT_BE
+    "should_it_not_be": TokenType.SHOULD_IT_NOT_BE
+    "is_superior_to": TokenType.IS_SUPERIOR_TO
+    "is_inferior_to": TokenType.IS_INFERIOR_TO
+    "may_be_inferior_to": TokenType.MAY_BE_INFERIOR_TO
+    "may_be_superior_to": TokenType.MAY_BE_SUPERIOR_TO
+    "by_order_of_the_king": TokenType.BY_ORDER_OF_THE_KING
+    "render": TokenType.RENDER
+    "count": TokenType.COUNT
+    "scroll": TokenType.SCROLL
+    "rune": TokenType.RUNE
+    }
 
 ## Single-character symbols and the token type each one produces.
 SYMBOLS = {
