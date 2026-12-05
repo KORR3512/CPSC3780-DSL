@@ -99,6 +99,8 @@ Function return:
 
 Due to the grammar of a function, the return statement must always appear at the end of a function.
 It cannot appear in a earlier if statement.
+The language will always require that return to be there, even if it's not possible to reach it, but functions are still capable of returning early.
+This complicates how a return path might work, removing this functionality later is possible.
 
 Sample Code:
 Hello world:
