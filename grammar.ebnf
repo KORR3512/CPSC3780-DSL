@@ -1,0 +1,69 @@
+(* His Majesty's Programming Language: final grammar (ISO EBNF)          *)
+(* Keywords are case-insensitive, and the words of a multi-word keyword   *)
+(* may be separated by any whitespace, including line breaks.            *)
+(* Additions since the proposal (grammar.txt) are marked  NEW.           *)
+
+(* ---------------- program structure ---------------- *)
+program              = { function_declaration | statement } ;
+function_declaration = "by order of the king", [ type ], identifier,
+                       "(", [ parameter_list ], ")", block ;
+parameter_list       = parameter, { ",", parameter } ;
+parameter            = [ type ], identifier ;                      (* NEW: optional type *)
+block                = "{", { statement }, "}" ;
+
+(* ---------------- statements ---------------- *)
+statement      = declaration | assignment | print | while_loop
+               | if_statement | return | call_statement ;
+declaration    = "behold", [ type ], identifier, "shall be", expression, ";" ;
+assignment     = identifier, "shall be", expression, ";" ;
+print          = "hearye", expression, ";" ;
+if_statement   = "should it be so", expression, block,
+                 [ "lest it be", ( if_statement | block ) ] ;      (* NEW: else-if *)
+while_loop     = "yea though", expression, block, [ "shall be", [ ";" ] ] ;
+return         = "render", expression, ";" ;
+call_statement = function_call, ";" ;
+
+(* ---------------- expressions, lowest precedence first ---------------- *)
+expression     = disjunction ;
+disjunction    = conjunction, { "or mayhap", conjunction } ;      (* NEW: or  *)
+conjunction    = negation, { "and eke", negation } ;              (* NEW: and *)
+negation       = "nary", negation | comparison ;                  (* NEW: not *)
+comparison     = sum, [ relational_op, sum ] ;
+relational_op  = "should it be"            (* ==  *)
+               | "should it not be"        (* !=  *)
+               | "is superior to"          (* >   *)
+               | "is inferior to"          (* <   *)
+               | "may be superior to"      (* >=  *)
+               | "may be inferior to" ;    (* <=  *)
+sum            = term, { ( "giveth" | "taketh" ), term } ;        (* + - ; giveth also joins scrolls *)
+term           = unary, { ( "multiplien" | "deven" | "leaveth" ), unary } ;  (* * / %  NEW: leaveth *)
+unary          = "-", unary | factor ;
+factor         = number | string | boolean | function_call | identifier
+               | "(", expression, ")"
+               | "measure of", factor                             (* NEW: length        *)
+               | "rune of", factor, "at", factor ;                (* NEW: char at index *)
+function_call  = identifier, "(", [ argument_list ], ")" ;
+argument_list  = expression, { ",", expression } ;
+
+(* ---------------- lexical rules ---------------- *)
+type        = "count" | "scroll" | "truth" | "rune" ;   (* int, string, boolean (NEW name), char *)
+boolean     = "aye" | "nay" ;                           (* true, false *)
+identifier  = ( letter | "_" ), { letter | digit | "_" } ;   (* not a keyword *)
+number      = digit, { digit } ;
+string      = '"', { character - ( '"' | newline ) | escape }, '"' ;
+escape      = "\", ( "n" | "t" | '"' | "\" ) ;
+comment     = "aside", { character - newline } ;        (* ignored by the interpreter *)
+letter      = "a" | ... | "z" | "A" | ... | "Z" ;
+digit       = "0" | ... | "9" ;
+
+(* ---------------- precedence (highest first) and associativity ----------
+   1. factor: literals, variables, calls, ( ), measure of, rune of .. at
+   2. unary  -                          right
+   3. multiplien deven leaveth          left
+   4. giveth taketh                     left
+   5. relational operators              none (a < b < c is an error)
+   6. nary                              right
+   7. and eke                           left, short-circuit
+   8. or mayhap                         left, short-circuit
+   ------------------------------------------------------------------------ *)
+
