@@ -1,0 +1,91 @@
+His Majesty's Programming language
+The only choice of language for our kings subjects
+
+This is a medieval themed programming language, where along with having to follow the rules of the language, you must also ensure that your code appeases the king, lest you get a royal error at runtime
+
+
+
+Language Grammar:
+Program = { Function_declaration, Statement } ; 
+
+Statement = declaration | assignment | print|  While_loop| Function_call| If_statement | Return ;
+
+Declaration = “behold”, type, identifier, “shall be”, expression, “;” ;
+Create a variable with a name and type, if a variable of the same type and name already exists, results in an error. Declared variables must have initial values
+Assignment = identifier, “shall be”, Expression, “;” ;
+Assign a value to a variable, variable must already exist otherwise it’d be a declaration. 
+Print = “Hearye”, Expression, “;” ;
+Print an expression, will print evaluated expressions if they are not enclosed in “”, ex. Hearye “2 + 2”; prints “2 + 2”, Hearye 2 + 2; prints “4”
+Expression = Term {(“giveth” | “taketh”), Term} ; giveth is add, taketh is subtract
+Term and factor create our precedence, factor is deeper and has multiplication and division, meaning multiplication and division take higher precedence over addition and subtraction
+Term = factor {(“multiplien” | “deven”), Factor} ;   multiplien is multiply, deven is divide
+
+Factor = boolean | number | identifier | "(", expression, ")" | string | "-", factor | Function_call ; 
+
+identifier = letter, { letter | digit | "_" } ;
+
+number = digit, { digit } ; 
+
+comment = "aside", { any character except newline } ; 
+
+ If_Statement = “Should it be so”,  (comparison | expression), “{“ statement, {statement}, “}” [“Lest it be”, “{“, statement, {statement}, “}”] ;
+None false expression evaluate to true
+While_loop = “yea though”, (comparison | expression), “{“, statement, {statement}, “}”, “shall be” ; 
+
+
+comparison = expression, (“should it be” | “should it not be” | “is superior to” | “is inferior to” | “may be inferior to” | “may be superior to”), expression ;
+L-R: ==, !=, >, <, <=, >=
+boolean = “Aye” | “Nay” ; L-R: True, false
+
+Function_declaration = “By order of the king”, type, identifier, “(“, [parameterlist], “)”, “{“, {statement}, [Return, expression, “;”] “}” ;
+
+Function_call = identifier, “(“, [Argumentlist], “)” “;” ;
+
+parameterlist = identifier, {“,” identifier} ;
+
+Argumentlist = expression, {“,” expression} ;
+
+Return = “render”, expression “;” ;
+
+Type = “count” | “scroll” | boolean | “rune” ; L-R: int, string, boolean, char.
+
+Precedence and associativity:
+Multiplication division takes precedence over addition and subtraction, the language is left associative, so if two operations have the same precedence then it is evaluated left to right. 
+
+
+Scoping:
+Variables declared outside of the main function, as well as any other functions, are global
+
+Global variables can be accessed by all functions
+
+Otherwise, functions only have access to variables passed through their parameters or declared within the function itself. 
+
+
+Sample Code:
+Hello world:
+By order of the king main(){
+Hearye “Hello world”;
+Render 0; }
+
+Expected output: “Hello world”
+
+Factorial:
+By order of the king factorial(n){
+	Should it be so n may be inferior to 1 {
+		Render 1;}
+	Lest it be {
+		Render n multiplien factorial(n taketh 1);
+}
+By Order of the king main ()
+{
+behold fact shall be factorial(5);
+Hearye fact
+Render 0;
+}
+
+
+Expected output: 120
+
+
+Implementation language: Python
+
