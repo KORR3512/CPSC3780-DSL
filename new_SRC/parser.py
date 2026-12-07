@@ -9,6 +9,7 @@ from royal_error import RoyalError
 from expression import Expression
 from statement import Statement
 from tokens import Token, TokenType
+from program import Program
 
 # Implmented
 from statements.if_statement import IfStatement
@@ -35,7 +36,6 @@ from .return_statement import ReturnStatement
 from .string_length import StringLength
 from .string_literal import StringLiteral
 
-from program import Program
 
 T = TokenType
 
