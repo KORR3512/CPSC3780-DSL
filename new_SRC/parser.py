@@ -16,10 +16,10 @@ from statements.if_statement import IfStatement
 from statements.print_statement import PrintStatement
 from statements.while_loop import WhileLoop
 from statements.block import Block
+from statements.assignment import Assignment
 from expressions.variable_reference import VariableReference
 
 # Statements and expressions that need implementation
-from .assignment import Assignment
 from .binary_operation import BinaryOperation
 from .boolean_literal import BooleanLiteral
 from .call_statement import CallStatement
