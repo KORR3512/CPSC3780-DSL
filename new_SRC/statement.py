@@ -19,6 +19,6 @@ class Statement(ABC):
     def execute(self, env: Environment) -> None:
         """! @brief Performs this statement.
         @param env The environment in which to read and write variables.
-        @throws CalcError on a run-time error.
+        @throws RoyalError on a run-time error.
         """
 

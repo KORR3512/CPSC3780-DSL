@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Optional
 
-from .calc_error import CalcError
+from .royal_error import RoyalError
 from .values import check_type
 
 if TYPE_CHECKING:
@@ -74,11 +74,11 @@ class Environment:
         @param value     Initial value.
         @param type_name Declared type (count, scroll, truth, rune) or None.
         @param line      Source line, for error messages.
-        @throws CalcError if the name is already declared in this scope, or
+        @throws RoyalError if the name is already declared in this scope, or
         the value does not fit the declared type.
         """
         if name in self._vars:
-            raise CalcError(
+            raise RoyalError(
                 f"'{name}' hath already been declared in this scope", line)
         check_type(type_name, value, f"Variable '{name}'", line)
         self._vars[name] = value
@@ -90,12 +90,12 @@ class Environment:
         @param name  Variable name.
         @param value New value.
         @param line  Source line, for error messages.
-        @throws CalcError if the variable is not declared, or the value does
+        @throws RoyalError if the variable is not declared, or the value does
         not fit its declared type.
         """
         env = self._find(name)
         if env is None:
-            raise CalcError(
+            raise RoyalError(
                 f"Cannot assign to '{name}': no such variable hath been "
                 "declared (use 'behold' first)", line)
         check_type(env._types[name], value, f"Variable '{name}'", line)
@@ -106,21 +106,21 @@ class Environment:
         @param name Variable name.
         @param line Source line, for error messages.
         @return The variable's current value.
-        @throws CalcError if the variable is not declared.
+        @throws RoyalError if the variable is not declared.
         """
         env = self._find(name)
         if env is None:
-            raise CalcError(f"Undeclared variable '{name}'", line)
+            raise RoyalError(f"Undeclared variable '{name}'", line)
         return env._vars[name]
 
     def define_function(self, function: FunctionDeclaration) -> None:
         """! @brief Registers a function in the global scope.
         @param function The function's declaration.
-        @throws CalcError if a function of that name already exists.
+        @throws RoyalError if a function of that name already exists.
         """
         functions = self.global_scope()._functions
         if function.name in functions:
-            raise CalcError(
+            raise RoyalError(
                 f"The king hath already decreed a function named "
                 f"'{function.name}'", function.line)
         functions[function.name] = function
@@ -131,11 +131,11 @@ class Environment:
         @param name Function name.
         @param line Source line, for error messages.
         @return The function's declaration.
-        @throws CalcError if no such function exists.
+        @throws RoyalError if no such function exists.
         """
         functions = self.global_scope()._functions
         if name not in functions:
-            raise CalcError(f"No function named '{name}' hath been decreed",
+            raise RoyalError(f"No function named '{name}' hath been decreed",
                             line)
         return functions[name]
 

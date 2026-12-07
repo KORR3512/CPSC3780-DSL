@@ -21,6 +21,6 @@ class Expression(ABC):
         @param env The environment in which to look up variables.
         @return The value of the expression: an int (count), str (scroll)
         or bool (truth).
-        @throws CalcError on a run-time error.
+        @throws RoyalError on a run-time error.
         """
 

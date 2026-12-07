@@ -2,7 +2,7 @@
 @brief Stage 1 of the interpreter: turns source text into tokens.
 """
 
-from .calc_error import CalcError
+from .royal_error import RoyalError
 from .tokens import Token, TokenType
 
 ## Keywords, written in lower case, and the token each one produces.
@@ -94,7 +94,7 @@ class Lexer:
         Whitespace is skipped, and the word "aside" starts a comment that
         runs to the end of the line.
         @return The tokens, ending with an END_OF_FILE token.
-        @throws CalcError if an unrecognized character or an unterminated
+        @throws RoyalError if an unrecognized character or an unterminated
         scroll is found.
         """
         tokens: list[Token] = []
@@ -121,14 +121,14 @@ class Lexer:
     def _read_number(self) -> Token:
         """! @brief Reads a run of digits.
         @return A NUMBER token.
-        @throws CalcError if letters follow the digits directly (e.g. 12ab).
+        @throws RoyalError if letters follow the digits directly (e.g. 12ab).
         """
         start = self._pos
         while self._pos < len(self._src) and self._src[self._pos].isdigit():
             self._pos += 1
         if self._pos < len(self._src) and (self._src[self._pos].isalpha()
                                            or self._src[self._pos] == "_"):
-            raise CalcError("A name may not begin with a digit", self._line)
+            raise RoyalError("A name may not begin with a digit", self._line)
         return Token(TokenType.NUMBER, self._src[start:self._pos], self._line)
 
     def _word_at(self, pos: int) -> tuple[str, int]:
@@ -190,7 +190,7 @@ class Lexer:
 
         Supports the escapes \\n, \\t, \\" and \\\\.
         @return A STRING token whose text is the scroll's contents.
-        @throws CalcError if the closing quote is missing.
+        @throws RoyalError if the closing quote is missing.
         """
         line = self._line
         close = QUOTES[self._src[self._pos]]
@@ -198,7 +198,7 @@ class Lexer:
         chars: list[str] = []
         while True:
             if self._pos >= len(self._src) or self._src[self._pos] == "\n":
-                raise CalcError("Unterminated scroll: missing closing quote",
+                raise RoyalError("Unterminated scroll: missing closing quote",
                                 line)
             c = self._src[self._pos]
             self._pos += 1
@@ -207,7 +207,7 @@ class Lexer:
             if c == "\\" and self._pos < len(self._src):
                 nxt = self._src[self._pos]
                 if nxt not in ESCAPES:
-                    raise CalcError(f"Unknown escape '\\{nxt}' in scroll",
+                    raise RoyalError(f"Unknown escape '\\{nxt}' in scroll",
                                     line)
                 chars.append(ESCAPES[nxt])
                 self._pos += 1
@@ -218,7 +218,7 @@ class Lexer:
     def _read_symbol(self) -> Token:
         """! @brief Reads a single-character punctuation mark.
         @return The matching token.
-        @throws CalcError if the character is not part of the language.
+        @throws RoyalError if the character is not part of the language.
         """
         c = self._src[self._pos]
         self._pos += 1
@@ -227,6 +227,6 @@ class Lexer:
             if c in "+*/%=<>!":
                 hint = (" (His Majesty's tongue useth words such as giveth, "
                         "taketh, multiplien, deven, leaveth and shall be)")
-            raise CalcError(f"Unexpected character '{c}'{hint}", self._line)
+            raise RoyalError(f"Unexpected character '{c}'{hint}", self._line)
         return Token(SYMBOLS[c], c, self._line)
 

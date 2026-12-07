@@ -1,11 +1,11 @@
-"""! @file calc_error.py
+"""! @file royal_error.py
 @brief Exception type for errors in the user's program (a "royal error").
 """
 
 from typing import Optional
 
 
-class CalcError(Exception):
+class RoyalError(Exception):
     """! @brief Error in the user's program: bad syntax, an undeclared
     variable, division by zero, a wrong number of arguments, and so on.
 

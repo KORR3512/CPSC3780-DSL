@@ -35,7 +35,7 @@ class Program:
     def run(self, env: Environment) -> None:
         """! @brief Runs the program.
         @param env The global environment.
-        @throws CalcError on any run-time error.
+        @throws RoyalError on any run-time error.
         """
         for function in self._functions:
             function.execute(env)

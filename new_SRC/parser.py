@@ -8,7 +8,7 @@ from .assignment import Assignment
 from .binary_operation import BinaryOperation
 from .block import Block
 from .boolean_literal import BooleanLiteral
-from .calc_error import CalcError
+from .royal_error import RoyalError
 from .call_statement import CallStatement
 from .char_at import CharAt
 from .comparison import Comparison
@@ -81,7 +81,7 @@ class Parser:
         return token
 
     def _error(self, expected: str,
-               line: Optional[int] = None) -> CalcError:
+               line: Optional[int] = None) -> RoyalError:
         """! @brief Builds a syntax error at the current token.
         @param expected What was expected here.
         @param line     Line to report; defaults to the current token's.
@@ -90,7 +90,7 @@ class Parser:
         t = self._peek()
         found = "the end of the file" if t.type == T.END_OF_FILE \
             else f"'{t.text}'"
-        return CalcError(f"Syntax error: expected {expected} but found "
+        return RoyalError(f"Syntax error: expected {expected} but found "
                          f"{found}", line or t.line)
 
     def _expect(self, type_: TokenType, what: str) -> Token:
@@ -98,7 +98,7 @@ class Parser:
         @param type_ The token type required here.
         @param what  Description of what was expected, for the error message.
         @return The token that was consumed.
-        @throws CalcError if the current token has a different type.
+        @throws RoyalError if the current token has a different type.
         """
         if self._peek().type != type_:
             line = None
@@ -123,7 +123,7 @@ class Parser:
         """! @brief Parses a whole program.
         Rule: <tt>program = { function_declaration | statement } ;</tt>
         @return The program's AST.
-        @throws CalcError on a syntax error.
+        @throws RoyalError on a syntax error.
         """
         functions: list[FunctionDeclaration] = []
         statements: list[Statement] = []
@@ -153,7 +153,7 @@ class Parser:
         names = [p[1] for p in params]
         for p in names:
             if names.count(p) > 1:
-                raise CalcError(f"Parameter '{p}' is named twice in "
+                raise RoyalError(f"Parameter '{p}' is named twice in "
                                 f"function '{name}'", line)
         self._expect(T.RPAREN, "')' or ',' in the parameter list")
         self._in_function = True
@@ -178,7 +178,7 @@ class Parser:
         statements: list[Statement] = []
         while self._peek().type not in (T.RBRACE, T.END_OF_FILE):
             if self._peek().type == T.BY_ORDER_OF_THE_KING:
-                raise CalcError("Functions may only be decreed at the top "
+                raise RoyalError("Functions may only be decreed at the top "
                                 "level, not inside a block", self._peek().line)
             statements.append(self._parse_statement())
         self._expect(T.RBRACE, "'}' to close the block")
@@ -191,7 +191,7 @@ class Parser:
         Rule: <tt>statement = declaration | assignment | print | while_loop
         | if_statement | return | call_statement ;</tt>
         @return The statement's AST node.
-        @throws CalcError on a syntax error.
+        @throws RoyalError on a syntax error.
         """
         t = self._peek()
         if t.type == T.BEHOLD:
@@ -218,7 +218,7 @@ class Parser:
             self._expect(T.SEMICOLON, "';' after the assignment")
             return Assignment(name, value, t.line)
         if t.type == T.LEST_IT_BE:
-            raise CalcError("'Lest it be' must follow the '}' of a "
+            raise RoyalError("'Lest it be' must follow the '}' of a "
                             "'Should it be so'", t.line)
         raise self._error("a statement (behold, Hearye, Should it be so, "
                           "yea though, render, an assignment or a call)")
@@ -276,11 +276,11 @@ class Parser:
         """! @brief Parses a return.
         Rule: <tt>return = "render", expression, ";" ;</tt>
         @return The return statement.
-        @throws CalcError if used outside a function.
+        @throws RoyalError if used outside a function.
         """
         t = self._advance()
         if not self._in_function:
-            raise CalcError("'render' may only be used inside a function",
+            raise RoyalError("'render' may only be used inside a function",
                             t.line)
         value = self._parse_expression()
         self._expect(T.SEMICOLON, "';' after the render")
@@ -358,7 +358,7 @@ class Parser:
             t = self._advance()
             left = Comparison(left, t.text.lower(), self._parse_sum(), t.line)
             if self._peek().type in RELATIONAL:
-                raise CalcError("Comparisons may not be chained; join them "
+                raise RoyalError("Comparisons may not be chained; join them "
                                 "with 'and eke'", self._peek().line)
         return left
 
@@ -406,7 +406,7 @@ class Parser:
         | identifier | "(", expression, ")" | "measure of", factor
         | "rune of", factor, "at", factor ;</tt>
         @return The AST node.
-        @throws CalcError if no valid operand is found.
+        @throws RoyalError if no valid operand is found.
         """
         t = self._peek()
         if t.type == T.NUMBER:

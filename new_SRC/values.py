@@ -10,7 +10,7 @@ Python's bool is a subclass of int, so these helpers compare with
 <tt>type(v) is int</tt> rather than isinstance() to keep the two apart.
 """
 
-from .calc_error import CalcError
+from .royal_error import RoyalError
 
 ## Type keyword of the language -> description used in error messages.
 TYPE_NAMES = {
@@ -94,10 +94,10 @@ def check_type(type_name: str | None, value: object, what: str,
     @param value     The value being stored.
     @param what      What is being stored, e.g. "variable 'x'".
     @param line      Source line for the error message.
-    @throws CalcError if the value has the wrong type.
+    @throws RoyalError if the value has the wrong type.
     """
     if type_name is not None and not matches_type(type_name, value):
-        raise CalcError(
+        raise RoyalError(
             f"{what} is {TYPE_NAMES[type_name]}, but was given "
             f"{to_text(value)!r} ({kind_of(value)})", line)
 

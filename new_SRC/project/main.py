@@ -13,7 +13,7 @@ The full grammar is in grammar.ebnf at the top of the repository.
 import sys
 import threading
 
-from calc.calc_error import CalcError
+from calc.royal_error import RoyalError
 from calc.environment import Environment
 from calc.lexer import Lexer
 from calc.parser import Parser
@@ -31,13 +31,13 @@ def read_file(path: str) -> str:
     """! @brief Reads an entire file into a string.
     @param path File to read.
     @return The file's contents.
-    @throws CalcError if the file cannot be read.
+    @throws RoyalError if the file cannot be read.
     """
     try:
         with open(path, encoding="utf-8") as f:
             return f.read()
     except (OSError, UnicodeDecodeError):
-        raise CalcError(f"Cannot open file '{path}'") from None
+        raise RoyalError(f"Cannot open file '{path}'") from None
 
 
 def run_file(path: str) -> int:
@@ -50,7 +50,7 @@ def run_file(path: str) -> int:
         tokens = Lexer(source).tokenize()         # stage 1
         program = Parser(tokens).parse_program()  # stage 2
         program.run(Environment())                # stage 3
-    except CalcError as e:
+    except RoyalError as e:
         sys.stdout.flush()
         print(f"Royal error! {e}", file=sys.stderr)
         return 1
