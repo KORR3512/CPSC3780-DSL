@@ -2,9 +2,9 @@
 @brief AST node for declaring a new variable.
 """
 
-from .environment import Environment
-from .expression import Expression
-from .statement import Statement
+from environment import Environment
+from expression import Expression
+from statement import Statement
 
 
 class Declaration(Statement):

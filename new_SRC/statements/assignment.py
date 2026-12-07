@@ -2,9 +2,9 @@
 @brief AST node for changing an existing variable.
 """
 
-from .environment import Environment
-from .expression import Expression
-from .statement import Statement
+from environment import Environment
+from expression import Expression
+from statement import Statement
 
 
 class Assignment(Statement):

@@ -2,8 +2,8 @@
 @brief AST node for reading a variable.
 """
 
-from .environment import Environment
-from .expression import Expression
+from environment import Environment
+from expression import Expression
 
 
 class VariableReference(Expression):

@@ -3,8 +3,8 @@
 """
 
 from royal_error import RoyalError
-from .environment import Environment
-from .expression import Expression
+from environment import Environment
+from expression import Expression
 
 
 class BinaryOperation(Expression):
