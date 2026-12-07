@@ -20,6 +20,7 @@ from statements.assignment import Assignment
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.number_literal import NumberLiteral
+from expressions.negation import Negation
 
 # Statements and expressions that need implementation
 from .boolean_literal import BooleanLiteral
@@ -31,7 +32,6 @@ from .function_call import FunctionCall
 from .function_declaration import FunctionDeclaration
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
-from .negation import Negation
 from .return_statement import ReturnStatement
 from .string_length import StringLength
 from .string_literal import StringLiteral
