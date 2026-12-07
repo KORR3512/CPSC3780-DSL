@@ -13,6 +13,7 @@ from tokens import Token, TokenType
 
 # Implmented statments
 from parser_classes.if_statement import IfStatement
+from parser_classes.print_statement import PrintStatement
 
 # Statements that need implementation
 from .assignment import Assignment
@@ -29,7 +30,6 @@ from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
 from .negation import Negation
 from .number_literal import NumberLiteral
-from .print_statement import PrintStatement
 from .return_statement import ReturnStatement
 from .string_length import StringLength
 from .string_literal import StringLiteral
