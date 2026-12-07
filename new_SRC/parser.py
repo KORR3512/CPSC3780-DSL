@@ -18,6 +18,7 @@ from statements.while_loop import WhileLoop
 from statements.block import Block
 from statements.assignment import Assignment
 from statements.declaration import Declaration
+from statements.char_at import CharAt
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.string_literal import StringLiteral
@@ -28,7 +29,6 @@ from statements.return_statement import ReturnStatement
 
 # Statements and expressions that need implementation
 from .call_statement import CallStatement
-from .char_at import CharAt
 from .comparison import Comparison
 from .function_call import FunctionCall
 from .function_declaration import FunctionDeclaration
