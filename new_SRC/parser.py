@@ -14,6 +14,7 @@ from tokens import Token, TokenType
 # Implmented statments
 from parser_classes.if_statement import IfStatement
 from parser_classes.print_statement import PrintStatement
+from parser_classes.while_loop import WhileLoop
 
 # Statements and expressions that need implementation
 from .assignment import Assignment
@@ -34,7 +35,7 @@ from .return_statement import ReturnStatement
 from .string_length import StringLength
 from .string_literal import StringLiteral
 from .variable_reference import VariableReference
-from .while_loop import WhileLoop
+
 
 T = TokenType
 
