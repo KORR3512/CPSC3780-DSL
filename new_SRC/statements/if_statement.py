@@ -5,7 +5,7 @@
 from environment import Environment
 from expression import Expression
 from statement import Statement
-from block import Block
+from .block import Block
 
 class IfStatement(Statement):
     """! @brief Executes a block of statements depending on a condition.
