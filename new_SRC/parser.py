@@ -21,12 +21,12 @@ from statements.declaration import Declaration
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.string_literal import StringLiteral
+from expressions.boolean_literal import BooleanLiteral
 from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
 from statements.return_statement import ReturnStatement
 
 # Statements and expressions that need implementation
-from .boolean_literal import BooleanLiteral
 from .call_statement import CallStatement
 from .char_at import CharAt
 from .comparison import Comparison
