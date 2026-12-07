@@ -11,11 +11,12 @@ from expression import Expression
 from statement import Statement
 from tokens import Token, TokenType
 
-# Implmented statments
+# Implmented
 from statements.if_statement import IfStatement
 from statements.print_statement import PrintStatement
 from statements.while_loop import WhileLoop
 from statements.block import Block
+from expressions.variable_reference import VariableReference
 
 # Statements and expressions that need implementation
 from .assignment import Assignment
@@ -34,7 +35,6 @@ from .number_literal import NumberLiteral
 from .return_statement import ReturnStatement
 from .string_length import StringLength
 from .string_literal import StringLiteral
-from .variable_reference import VariableReference
 
 
 T = TokenType
