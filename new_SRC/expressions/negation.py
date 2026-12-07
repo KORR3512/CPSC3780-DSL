@@ -2,8 +2,8 @@
 @brief AST node for unary minus.
 """
 
-from .environment import Environment
-from .expression import Expression
+from environment import Environment
+from expression import Expression
 
 
 class Negation(Expression):

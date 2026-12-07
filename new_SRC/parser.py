@@ -17,6 +17,7 @@ from statements.print_statement import PrintStatement
 from statements.while_loop import WhileLoop
 from statements.block import Block
 from statements.assignment import Assignment
+from statements.declaration import Declaration
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.number_literal import NumberLiteral
@@ -28,7 +29,6 @@ from .boolean_literal import BooleanLiteral
 from .call_statement import CallStatement
 from .char_at import CharAt
 from .comparison import Comparison
-from .declaration import Declaration
 from .function_call import FunctionCall
 from .function_declaration import FunctionDeclaration
 from .logical_not import LogicalNot

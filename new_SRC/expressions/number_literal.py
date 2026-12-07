@@ -2,8 +2,8 @@
 @brief AST node for an integer literal.
 """
 
-from .environment import Environment
-from .expression import Expression
+from environment import Environment
+from expression import Expression
 
 
 class NumberLiteral(Expression):
