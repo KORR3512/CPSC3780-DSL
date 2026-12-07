@@ -5,9 +5,9 @@
 from environment import Environment
 from expression import Expression
 from statement import Statement
-from block import Block
+from .block import Block
 
-class WhileStatment(Statement):
+class WhileLoop(Statement):
     """! @brief Repeatedly executes a block while its condition is true.
     Grammar: yea_though condition { statements }
     """
