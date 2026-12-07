@@ -18,9 +18,9 @@ from statements.while_loop import WhileLoop
 from statements.block import Block
 from statements.assignment import Assignment
 from expressions.variable_reference import VariableReference
+from expressions.binary_operation import BinaryOperation
 
 # Statements and expressions that need implementation
-from .binary_operation import BinaryOperation
 from .boolean_literal import BooleanLiteral
 from .call_statement import CallStatement
 from .char_at import CharAt
