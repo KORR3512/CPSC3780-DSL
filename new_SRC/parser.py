@@ -20,6 +20,7 @@ from statements.assignment import Assignment
 from statements.declaration import Declaration
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
+from expressions.string_literal import StringLiteral
 from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
 from statements.return_statement import ReturnStatement
@@ -34,7 +35,6 @@ from .function_declaration import FunctionDeclaration
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
 from .string_length import StringLength
-from .string_literal import StringLiteral
 
 
 T = TokenType
