@@ -15,7 +15,7 @@ from tokens import Token, TokenType
 from parser_classes.if_statement import IfStatement
 from parser_classes.print_statement import PrintStatement
 
-# Statements that need implementation
+# Statements and expressions that need implementation
 from .assignment import Assignment
 from .binary_operation import BinaryOperation
 from .block import Block
