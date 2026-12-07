@@ -12,14 +12,14 @@ from statement import Statement
 from tokens import Token, TokenType
 
 # Implmented statments
-from parser_classes.if_statement import IfStatement
-from parser_classes.print_statement import PrintStatement
-from parser_classes.while_loop import WhileLoop
+from statements.if_statement import IfStatement
+from statements.print_statement import PrintStatement
+from statements.while_loop import WhileLoop
+from statements.block import Block
 
 # Statements and expressions that need implementation
 from .assignment import Assignment
 from .binary_operation import BinaryOperation
-from .block import Block
 from .boolean_literal import BooleanLiteral
 from .call_statement import CallStatement
 from .char_at import CharAt
