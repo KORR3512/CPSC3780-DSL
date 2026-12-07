@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Optional
 
-from .royal_error import RoyalError
-from .values import check_type
+from royal_error import RoyalError
+from values import check_type
 
 if TYPE_CHECKING:
     from .function_declaration import FunctionDeclaration

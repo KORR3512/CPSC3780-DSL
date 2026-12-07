@@ -13,10 +13,10 @@ The full grammar is in grammar.ebnf at the top of the repository.
 import sys
 import threading
 
-from calc.royal_error import RoyalError
-from calc.environment import Environment
-from calc.lexer import Lexer
-from calc.parser import Parser
+from royal_error import RoyalError
+from environment import Environment
+from lexer import Lexer
+from parser import Parser
 
 ## Python stack depth allowed while running a program. Each call in the
 ## user's program uses several Python frames, so this is set high and the

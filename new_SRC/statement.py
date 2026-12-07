@@ -4,7 +4,7 @@
 
 from abc import ABC, abstractmethod
 
-from .environment import Environment
+from environment import Environment
 
 
 class Statement(ABC):

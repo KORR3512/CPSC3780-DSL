@@ -4,30 +4,35 @@
 
 from typing import Optional
 
+# Overall classes
+from royal_error import RoyalError
+from program import Program
+from expression import Expression
+from statement import Statement
+from tokens import Token, TokenType
+
+# Implmented statments
+from parser_classes.if_statement import IfStatement
+
+# Statements that need implementation
 from .assignment import Assignment
 from .binary_operation import BinaryOperation
 from .block import Block
 from .boolean_literal import BooleanLiteral
-from .royal_error import RoyalError
 from .call_statement import CallStatement
 from .char_at import CharAt
 from .comparison import Comparison
 from .declaration import Declaration
-from .expression import Expression
 from .function_call import FunctionCall
 from .function_declaration import FunctionDeclaration
-from .if_statement import IfStatement
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
 from .negation import Negation
 from .number_literal import NumberLiteral
 from .print_statement import PrintStatement
-from .program import Program
 from .return_statement import ReturnStatement
-from .statement import Statement
 from .string_length import StringLength
 from .string_literal import StringLiteral
-from .tokens import Token, TokenType
 from .variable_reference import VariableReference
 from .while_loop import WhileLoop
 

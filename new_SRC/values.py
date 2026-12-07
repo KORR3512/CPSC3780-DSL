@@ -10,7 +10,7 @@ Python's bool is a subclass of int, so these helpers compare with
 <tt>type(v) is int</tt> rather than isinstance() to keep the two apart.
 """
 
-from .royal_error import RoyalError
+from royal_error import RoyalError
 
 ## Type keyword of the language -> description used in error messages.
 TYPE_NAMES = {

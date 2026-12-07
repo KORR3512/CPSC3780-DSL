@@ -2,9 +2,9 @@
 @brief AST node for deciding a control path.
 """
 
-from .environment import Environment
-from .expression import Expression
-from .statement import Statement
+from environment import Environment
+from expression import Expression
+from statement import Statement
 
 class IfStatement(Statement):
     """! @brief Executes a block of statements depending on a condition.

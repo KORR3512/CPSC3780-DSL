@@ -2,8 +2,8 @@
 @brief Stage 1 of the interpreter: turns source text into tokens.
 """
 
-from .royal_error import RoyalError
-from .tokens import Token, TokenType
+from royal_error import RoyalError
+from tokens import Token, TokenType
 
 ## Keywords, written in lower case, and the token each one produces.
 ## Many keywords are several words long ("shall be", "is superior to").
