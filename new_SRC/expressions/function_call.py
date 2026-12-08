@@ -1,3 +1,7 @@
+"""! @file function_call.py
+@brief AST node for calling a function.
+"""
+
 from environment import Environment
 from expression import Expression
 from return_signal import ReturnSignal
@@ -6,15 +10,31 @@ from values import check_type
 
 
 class FunctionCall(Expression):
+    """! @brief Calls a function and evaluates its return value.
+    Grammar: identifier "(" [ArgumentList] ")"
+    """
 
     def __init__(self, name: str, args: list[Expression],
                  line: int) -> None:
+        """! @brief Creates a function call.
+        @param name Name of the function being called.
+        @param args List of argument expressions.
+        @param line Source line where the function call occurs.
+        """
 
         self._name = name
         self._args = args
         self._line = line
 
     def call(self, env: Environment) -> object:
+        """! @brief Executes the function and retrieves its return value.
+        @param env The caller's environment.
+        @return The value returned by the function, or None if no value
+                was returned.
+        @throws RoyalError if the function cannot be found, the argument
+                count is incorrect, the return type is invalid, or a
+                function with a required return value finishes without one.
+        """
 
         function = env.lookup_function(self._name, self._line)
 
@@ -57,6 +77,11 @@ class FunctionCall(Expression):
         return None
 
     def interpret(self, env: Environment) -> object:
+        """! @brief Evaluates the function call as an expression.
+        @param env The environment in which to evaluate the function call.
+        @return The value returned by the function.
+        @throws RoyalError if the function does not return a value.
+        """
 
         value = self.call(env)
 
