@@ -4,7 +4,7 @@
 
 from environment import Environment
 from statements.function_declaration import FunctionDeclaration
-from function_call import FunctionCall
+from expressions.function_call import FunctionCall
 from statement import Statement
 
 
