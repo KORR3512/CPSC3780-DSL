@@ -19,17 +19,19 @@ from statements.block import Block
 from statements.assignment import Assignment
 from statements.declaration import Declaration
 from statements.char_at import CharAt
+from statements.return_statement import ReturnStatement
+from statements.function_declaration import FunctionDeclaration
+from statements.call_statement import CallStatement
+
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.string_literal import StringLiteral
 from expressions.boolean_literal import BooleanLiteral
 from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
-from statements.return_statement import ReturnStatement
-from statements.function_declaration import FunctionDeclaration
 from expressions.function_call import FunctionCall
+
 # Statements and expressions that need implementation
-from .call_statement import CallStatement
 from .comparison import Comparison
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
