@@ -43,6 +43,7 @@ class Comparison(Expression):
 
         @param env The environment in which to evaluate the operands.
         @return The result of the comparison.
+        @throw If th operator is not recognized.
         """
         if self._op is None:
             a = self._left.interpret(env)
@@ -62,3 +63,5 @@ class Comparison(Expression):
                 return a >= b
             if self._op == "may be inferior to":
                 return a <= b
+
+            raise RoyalError(f"Unknown comparison operator '{self._op}'")
