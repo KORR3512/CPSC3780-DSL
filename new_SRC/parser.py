@@ -26,12 +26,12 @@ from expressions.boolean_literal import BooleanLiteral
 from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
 from statements.return_statement import ReturnStatement
+from statements.function_declaration import FunctionDeclaration
 
 # Statements and expressions that need implementation
 from .call_statement import CallStatement
 from .comparison import Comparison
 from .function_call import FunctionCall
-from .function_declaration import FunctionDeclaration
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
 from .string_length import StringLength

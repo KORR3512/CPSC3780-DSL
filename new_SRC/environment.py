@@ -10,7 +10,7 @@ from royal_error import RoyalError
 from values import check_type
 
 if TYPE_CHECKING:
-    from .function_declaration import FunctionDeclaration
+    from statements.function_declaration import FunctionDeclaration
 
 
 class Environment:

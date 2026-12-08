@@ -3,7 +3,7 @@
 """
 
 from environment import Environment
-from function_declaration import FunctionDeclaration
+from statements.function_declaration import FunctionDeclaration
 from function_call import FunctionCall
 from statement import Statement
 
