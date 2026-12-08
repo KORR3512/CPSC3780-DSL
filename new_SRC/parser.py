@@ -30,9 +30,9 @@ from expressions.boolean_literal import BooleanLiteral
 from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
 from expressions.function_call import FunctionCall
+from expressions.comparison import Comparison
 
 # Statements and expressions that need implementation
-from .comparison import Comparison
 from .logical_not import LogicalNot
 from .logical_operation import LogicalOperation
 from .string_length import StringLength
