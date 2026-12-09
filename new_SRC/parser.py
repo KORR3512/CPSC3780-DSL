@@ -32,9 +32,9 @@ from expressions.negation import Negation
 from expressions.function_call import FunctionCall
 from expressions.comparison import Comparison
 from expressions.logical_operation import LogicalOperation
+from expressions.logical_not import LogicalNot
 
 # Statements and expressions that need implementation
-from .logical_not import LogicalNot
 from .string_length import StringLength
 
 
