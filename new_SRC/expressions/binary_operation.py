@@ -13,15 +13,17 @@ class BinaryOperation(Expression):
         Term = Factor { ("multiplien" | "deven" | "leaveth"), Factor }
     """
 
-    def __init__(self, left: Expression, op: str, right: Expression) -> None:
+    def __init__(self, left: Expression, op: str, right: Expression, line: int = 0) -> None:
         """! @brief Creates a binary operation.
         @param left  Left operand.
         @param op    Operator character: giveth, taketh, multiplien, deven, leaveth (+ - * / %)
         @param right Right operand.
+        @param line  Line number of the operation.
         """
         self._left = left    ##< left operand
         self._op = op        ##< operator character
         self._right = right  ##< right operand
+        self._line = line    ##< line number of the operation
 
     def interpret(self, env: Environment) -> int:
         """! @brief Evaluates both operands, then applies the operator.
@@ -42,11 +44,11 @@ class BinaryOperation(Expression):
             return a * b
         if self._op == "deven":
             if b == 0:
-                raise RoyalError("Division by zero")
+                raise RoyalError("Division by zero", self._line)
             quotient = abs(a) // abs(b)
             return quotient if (a >= 0) == (b >= 0) else -quotient
         if self._op == "leaveth":
             if b == 0:
-                raise RoyalError("Modulo by zero")
+                raise RoyalError("Modulo by zero", self._line)
             return a % b
-        raise RoyalError(f"Unknown operator '{self._op}'")
+        raise RoyalError(f"Unknown operator '{self._op}'", self._line)

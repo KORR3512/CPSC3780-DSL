@@ -14,7 +14,8 @@ class Comparison(Expression):
 
     def __init__(self, left: Expression, 
                 op: str | None = None, 
-                right: Expression | None = None
+                right: Expression | None = None,
+                line: int = 0
                 ) -> None:
         """! @brief Creates a comparison operation.
         @param left  Left operand.
@@ -30,13 +31,14 @@ class Comparison(Expression):
         """
 
         if op is None and right is not None:
-            raise RoyalError("Missing operator")
+            raise RoyalError("Missing operator", line)
         if op is not None and right is None:
-            raise RoyalError("Missing operand")
+            raise RoyalError("Missing operand", line)
 
         self._left = left    ##< left operand
         self._op = op        ##< operator character
         self._right = right  ##< right operand
+        self._line = line    ##< line number of the comparison
 
     def interpret(self, env: Environment) -> bool:
         """! @brief Evaluates both operands, then applies the comparison.

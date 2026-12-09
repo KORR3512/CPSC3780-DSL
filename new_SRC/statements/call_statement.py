@@ -22,4 +22,4 @@ class CallStatement(Statement):
         """! @brief Executes the function call.
         @param env The environment in which to execute the function.
         """
-        self._function.interpret(env)
+        self._function.call(env)

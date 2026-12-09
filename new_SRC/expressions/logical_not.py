@@ -26,4 +26,4 @@ class LogicalNot(Expression):
         @return The logical inverse of the operand's truth value.
         """
         a = self._expr.interpret(env)
-        return bool(a)
+        return not bool(a)

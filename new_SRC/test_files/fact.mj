@@ -1,0 +1,13 @@
+By order of the king count factorial(count n){
+	Should it be so n may be inferior to 1 {
+		Render 1;}
+	Lest it be {
+		Render n multiplien factorial(n taketh 1);
+}
+}
+By Order of the king count main ()
+{
+behold count fact shall be factorial(5);
+Hearye fact;
+Render 0;
+}
