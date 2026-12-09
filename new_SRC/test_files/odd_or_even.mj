@@ -1,0 +1,13 @@
+By order of the king count main() {
+
+    behold count number shall be 4;
+
+    should it be so number leaveth 2 {
+        Hearye "Odd!”;
+    }
+    lest it be {
+        Hearye "Even!”;
+    }
+
+    Render 0;
+}
