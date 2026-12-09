@@ -11,7 +11,6 @@ from statement import Statement
 from tokens import Token, TokenType
 from program import Program
 
-# Implmented
 from statements.if_statement import IfStatement
 from statements.print_statement import PrintStatement
 from statements.while_loop import WhileLoop
@@ -22,7 +21,6 @@ from statements.char_at import CharAt
 from statements.return_statement import ReturnStatement
 from statements.function_declaration import FunctionDeclaration
 from statements.call_statement import CallStatement
-
 from expressions.variable_reference import VariableReference
 from expressions.binary_operation import BinaryOperation
 from expressions.string_literal import StringLiteral
@@ -33,9 +31,7 @@ from expressions.function_call import FunctionCall
 from expressions.comparison import Comparison
 from expressions.logical_operation import LogicalOperation
 from expressions.logical_not import LogicalNot
-
-# Statements and expressions that need implementation
-from .string_length import StringLength
+from expressions.string_length import StringLength
 
 
 T = TokenType

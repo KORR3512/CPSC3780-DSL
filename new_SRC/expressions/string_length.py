@@ -1,0 +1,27 @@
+"""! @file string_length.py
+@brief AST node for getting the length of string.
+"""
+
+from environment import Environment
+from expression import Expression
+from royal_error import RoyalError
+
+class StringLength(Expression):
+    """! @brief Gets the length of string.
+    """
+
+    def __init__(self, str: Expression) -> None:
+        """! @brief Creates a string length node.
+        @param str The text of the string.
+        """
+        self._str = str  ##< the string's contents
+
+    def interpret(self, env: Environment) -> int:
+        """! @brief Returns the length of a string.
+        @param env Used for evaluation the expression.
+        @return The length of a string.
+        """
+        s = self._str.interpret(env)
+        if not isinstance(s, str):
+            raise RoyalError("String length requires a string expression")
+        return len(s)
