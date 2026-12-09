@@ -9,11 +9,12 @@ from expression import Expression
 class VariableReference(Expression):
     """! @brief A use of a variable, e.g. x. Grammar: identifier"""
 
-    def __init__(self, name: str) -> None:
+    def __init__(self, name: str, line: int = 0) -> None:
         """! @brief Creates a variable reference.
         @param name The variable's name.
         """
         self._name = name  ##< the variable's name
+        self._line = line  ##< source line
 
     def interpret(self, env: Environment) -> int:
         """! @brief Looks the variable up in the environment.
