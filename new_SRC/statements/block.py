@@ -19,5 +19,6 @@ class Block(Statement):
         """! @brief Executes the statements in the block.
         @param env The environment in which to executes the statements.
         """
+        local_env = Environment(env)  # Create a new local environment for the block
         for statement in self._statements:
-            statement.execute(env)
+            statement.execute(local_env)

@@ -1,0 +1,52 @@
+by order of the king scroll toScroll(count n) {
+    should it be so n is inferior to 10 {
+        render rune of "0123456789" at n;
+    }
+    render toScroll(n deven 10) giveth
+        (rune of "0123456789" at (n leaveth 10));
+}
+
+By order of the king scroll fascinating(count n){
+    should it be so n is inferior to 100 {
+        render "This number is not fascinating";
+    }
+    behold count base shall be n;
+    behold count double shall be base multiplien 2;
+    behold count triple shall be base multiplien 3;
+    behold scroll result shall be toScroll(base) giveth toScroll(double) giveth toScroll(triple);
+    should it be so measure of result should it not be 9 {
+        render "This number is not fascinating, length is not 9";
+    }
+    behold scroll digits shall be "123456789";
+    behold count i shall be 0;
+    yea though i is inferior to 9 {
+        behold rune target shall be rune of digits at i;
+        behold count occurances shall be 0;
+        behold count j shall be 0;
+
+        yea though j is inferior to measure of result {
+            should it be so rune of result at j should it be target {
+                occurances shall be occurances giveth 1;
+            }
+            j shall be j giveth 1;
+        } shall be;
+        should it be so occurances should it not be 1 {
+            render "This number is not fascinating, reocurring digits";
+        }
+
+        i shall be i giveth 1;    
+    } shall be;
+    render "This number is fascinating";
+    
+}
+
+
+By order of the king count main(){
+    hearye fascinating(192); aside expect fascinating
+    hearye fascinating(123); aside expect not fascinating, reoccuring digits
+    hearye fascinating(400); aside expect not fascinating, length is not 9
+
+    
+Render 0; }
+
+
