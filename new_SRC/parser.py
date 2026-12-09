@@ -31,10 +31,10 @@ from expressions.number_literal import NumberLiteral
 from expressions.negation import Negation
 from expressions.function_call import FunctionCall
 from expressions.comparison import Comparison
+from expressions.logical_operation import LogicalOperation
 
 # Statements and expressions that need implementation
 from .logical_not import LogicalNot
-from .logical_operation import LogicalOperation
 from .string_length import StringLength
 
 
