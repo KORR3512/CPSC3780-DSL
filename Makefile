@@ -4,12 +4,12 @@
 PYTHON = python3
 MAIN = new_SRC/main.py
 
-# Program run by "make run"; override with: make run FILE=new_SRC/project/fact.mj
-FILE = new_SRC/project/helloWorld.mj
+# Program run by "make run"; override with: make run FILE=new_SRC/test_files/fact.mj
+FILE = new_SRC/test_files/helloWorld.mj
 
-DEMOS = new_SRC/project/helloWorld.mj new_SRC/test_files/odd_or_even.mj \
-        new_SRC/project/fact.mj new_SRC/project/max_char.mj \
-        new_SRC/project/fascinating.mj
+DEMOS = new_SRC/test_files/helloWorld.mj new_SRC/test_files/odd_or_even.mj \
+        new_SRC/test_files/fact.mj new_SRC/test_files/max_char.mj \
+        new_SRC/test_files/fascinating.mj
 
 .PHONY: run demos test clean
 

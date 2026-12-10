@@ -1,6 +1,6 @@
 """! @file main.py
 @brief Entry point for the His Majesty's Programming Language interpreter.
-Run with <tt>make run FILE=new_SRC/project/helloWorld.mj</tt>, or
+Run with <tt>make run FILE=new_SRC/test_files/helloWorld.mj</tt>, or
 <tt>python3 new_SRC/main.py FILE.mj</tt>.
 
 The interpreter has three stages: the Lexer turns text into tokens, the

@@ -8,13 +8,13 @@ CPSC 3780. Programs use the `.mj` file extension.
 Needs Python 3.10 or newer. From this folder:
 
 ```
-python3 new_SRC/main.py new_SRC/project/helloWorld.mj
+python3 new_SRC/main.py new_SRC/test_files/helloWorld.mj
 ```
 
 or, with make:
 
 ```
-make run FILE=new_SRC/project/fact.mj
+make run FILE=new_SRC/test_files/fact.mj
 ```
 
 ## Make targets
