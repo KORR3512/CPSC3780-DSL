@@ -11,7 +11,7 @@ DEMOS = new_SRC/test_files/helloWorld.mj new_SRC/test_files/odd_or_even.mj \
         new_SRC/test_files/fact.mj new_SRC/test_files/max_char.mj \
         new_SRC/test_files/fascinating.mj
 
-.PHONY: run demos test clean
+.PHONY: run demos test clean docs clean-docs
 
 # Run one program.
 run:
@@ -40,3 +40,9 @@ test:
 # Delete Python's cached bytecode folders.
 clean:
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__')]"
+# Generate Doxygen
+docs:
+	doxygen Doxyfile
+#cleanup Doxygen files
+clean-docs:
+	rm -rf docs/html docs/latex
