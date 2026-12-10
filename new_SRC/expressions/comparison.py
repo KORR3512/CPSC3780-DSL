@@ -5,6 +5,7 @@
 from environment import Environment
 from expression import Expression
 from royal_error import RoyalError
+from values import is_count, is_true, kind_of
 
 
 class Comparison(Expression):
@@ -48,15 +49,21 @@ class Comparison(Expression):
         @throw If th operator is not recognized.
         """
         if self._op is None:
-            a = self._left.interpret(env)
-            return a != 0
+            return is_true(self._left.interpret(env))
         else:
             a = self._left.interpret(env)
             b = self._right.interpret(env)
-            if self._op == "should it be":
-                return a == b
-            if self._op == "should it not be":
-                return a != b
+            # Values of different kinds are never equal (so 1 is not Aye).
+            if self._op in ("should it be", "should it not be"):
+                same = kind_of(a) == kind_of(b) and a == b
+                return same if self._op == "should it be" else not same
+            # Ordering works on two counts or two scrolls (alphabetical).
+            both_counts = is_count(a) and is_count(b)
+            both_scrolls = isinstance(a, str) and isinstance(b, str)
+            if not (both_counts or both_scrolls):
+                raise RoyalError(
+                    f"Cannot ask whether {kind_of(a)} {self._op} {kind_of(b)}",
+                    self._line)
             if self._op == "is superior to":
                 return a > b
             if self._op == "is inferior to":
@@ -66,4 +73,5 @@ class Comparison(Expression):
             if self._op == "may be inferior to":
                 return a <= b
 
-            raise RoyalError(f"Unknown comparison operator '{self._op}'")
+            raise RoyalError(f"Unknown comparison operator '{self._op}'",
+                             self._line)

@@ -1,7 +1,7 @@
 """! @file main.py
 @brief Entry point for the His Majesty's Programming Language interpreter.
-Run with <tt>make run FILE=programs/hello_world.hmpl</tt>, or
-<tt>PYTHONPATH=src python3 src/project/main.py FILE</tt>.
+Run with <tt>make run FILE=new_SRC/project/helloWorld.mj</tt>, or
+<tt>python3 new_SRC/main.py FILE.mj</tt>.
 
 The interpreter has three stages: the Lexer turns text into tokens, the
 Parser builds an abstract syntax tree, and the tree evaluates itself
@@ -79,7 +79,7 @@ def main(argv: list[str]) -> int:
     @return 0 on success, 1 on any error.
     """
     if len(argv) != 2:
-        print("Usage: python3 src/project/main.py <source-file>",
+        print("Usage: python3 new_SRC/main.py <source-file.mj>",
               file=sys.stderr)
         return 1
     result = [1]

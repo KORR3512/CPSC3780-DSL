@@ -1,0 +1,28 @@
+aside Program 3: Factorial
+aside Features: functions, recursion, scope
+aside The input is hard-coded: change n below to try another.
+aside Edge case worth showing: 0! is 1.
+
+behold count n shall be 10;
+
+aside factorial's parameter is also called n. It is a separate variable
+aside in each call's own scope, so it never overwrites the global n.
+By order of the king count factorial(count n) {
+    Should it be so n may be inferior to 1 {
+        render 1;
+    }
+    Lest it be {
+        render n multiplien factorial(n taketh 1);
+    }
+}
+
+By order of the king main() {
+    Should it be so n is inferior to 0 {
+        Hearye "The factorial of a negative number is not defined";
+    }
+    Lest it be {
+        behold count fact shall be factorial(n);
+        Hearye n giveth "! = " giveth fact;
+    }
+    render 0;
+}

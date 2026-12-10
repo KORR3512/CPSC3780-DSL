@@ -1,0 +1,5 @@
+By order of the king count sum_to(count n) {
+    Should it be so n should it be 0 { render 0; }
+    render n giveth sum_to(n taketh 1);
+}
+Hearye sum_to(5000);

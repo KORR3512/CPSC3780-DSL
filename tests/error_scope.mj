@@ -1,0 +1,6 @@
+aside A function cannot see the locals of the function that called it.
+By order of the king peek() { Hearye secret; }
+By order of the king main() {
+    behold scroll secret shall be "the crown jewels";
+    peek();
+}

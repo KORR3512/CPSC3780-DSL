@@ -1,3 +1,8 @@
+aside Factorial: functions, recursion and scope.
+aside Change n below to try another number. 0! is 1, and negatives are refused.
+
+behold count n shall be 5;
+
 By order of the king count factorial(count n){
 	Should it be so n may be inferior to 1 {
 		Render 1;}
@@ -7,7 +12,12 @@ By order of the king count factorial(count n){
 }
 By Order of the king count main ()
 {
-behold count fact shall be factorial(5);
-Hearye fact;
+Should it be so n is inferior to 0 {
+	Hearye "The factorial of a negative number is not defined";
+}
+Lest it be {
+	behold count fact shall be factorial(n);
+	Hearye n giveth "! = " giveth fact;
+}
 Render 0;
 }

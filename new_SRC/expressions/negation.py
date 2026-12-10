@@ -4,6 +4,8 @@
 
 from environment import Environment
 from expression import Expression
+from royal_error import RoyalError
+from values import is_count, kind_of
 
 
 class Negation(Expression):
@@ -21,5 +23,10 @@ class Negation(Expression):
         """! @brief Evaluates the operand and negates it.
         @param env The environment in which to evaluate the operand.
         @return The negated value.
+        @throws RoyalError if the operand is not a count.
         """
-        return -self._operand.interpret(env)
+        value = self._operand.interpret(env)
+        if not is_count(value):
+            raise RoyalError(f"Cannot negate {kind_of(value)}; only a count "
+                             "may be made negative", self._line)
+        return -value

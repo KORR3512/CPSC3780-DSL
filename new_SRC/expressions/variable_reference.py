@@ -16,10 +16,10 @@ class VariableReference(Expression):
         self._name = name  ##< the variable's name
         self._line = line  ##< source line
 
-    def interpret(self, env: Environment) -> int:
+    def interpret(self, env: Environment) -> object:
         """! @brief Looks the variable up in the environment.
         @param env The environment in which to look up the variable.
         @return The variable's current value.
         @throws RoyalError if the variable is not declared.
         """
-        return env.lookup(self._name)
+        return env.lookup(self._name, self._line)

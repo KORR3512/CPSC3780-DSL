@@ -1,0 +1,45 @@
+aside Program 4: Maximum Occurring Character
+aside Features: scrolls (measure of, rune of ... at ...), iteration, variables
+aside The input is hard-coded: change text below to try another.
+aside
+aside Rules:
+aside  - Every rune counts except spaces, and upper and lower case differ.
+aside  - Ties: the rune that appears FIRST in the scroll wins. The scan goes
+aside    left to right and only replaces the best rune when another rune is
+aside    strictly more frequent ("is superior to"), never when it is equal.
+aside Edge cases worth showing: "" (empty) and "abab" (a tie, so 'a' wins).
+
+behold scroll text shall be "";
+
+By order of the king main() {
+    behold rune best shall be " ";
+    behold count best_count shall be 0;
+    behold count i shall be 0;
+    yea though i is inferior to measure of text {
+        behold rune current shall be rune of text at i;
+        Should it be so current should it not be " " {
+            behold count tally shall be 0;
+            behold count j shall be 0;
+            yea though j is inferior to measure of text {
+                Should it be so rune of text at j should it be current {
+                    tally shall be tally giveth 1;
+                }
+                j shall be j giveth 1;
+            } shall be
+            Should it be so tally is superior to best_count {
+                best shall be current;
+                best_count shall be tally;
+            }
+        }
+        i shall be i giveth 1;
+    } shall be
+
+    Should it be so best_count should it be 0 {
+        Hearye "The scroll holdeth no runes to count";
+    }
+    Lest it be {
+        Hearye "Most frequent rune: '" giveth best giveth "' (appeareth "
+            giveth best_count giveth " times)";
+    }
+    render 0;
+}

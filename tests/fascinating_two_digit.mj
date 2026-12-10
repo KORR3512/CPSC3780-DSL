@@ -1,0 +1,52 @@
+aside Program 5: Fascinating Number
+aside Features: scroll concatenation, nested loops, functions
+aside A number with 3 or more digits is fascinating if joining it with its
+aside products by 2 and 3 gives a scroll that holdeth each digit 1 to 9
+aside exactly once and no zeros. Example: 192 -> 192384576.
+aside The input is hard-coded: change number below to try another.
+aside Edge cases worth showing: 12 (two digits, so not fascinating) and 100.
+
+behold count number shall be 12;
+
+aside Counts how many times a rune appeareth in a scroll.
+By order of the king count occurrences(scroll text, rune wanted) {
+    behold count tally shall be 0;
+    behold count i shall be 0;
+    yea though i is inferior to measure of text {
+        Should it be so rune of text at i should it be wanted {
+            tally shall be tally giveth 1;
+        }
+        i shall be i giveth 1;
+    } shall be
+    render tally;
+}
+
+By order of the king truth is_fascinating(count n) {
+    Should it be so n is inferior to 100 {
+        render Nay;    aside fewer than three digits
+    }
+    behold scroll joined shall be ""
+        giveth n giveth n multiplien 2 giveth n multiplien 3;
+    Hearye "Joined: " giveth joined;
+    Should it be so occurrences(joined, "0") is superior to 0 {
+        render Nay;
+    }
+    behold count digit shall be 1;
+    yea though digit may be inferior to 9 {
+        Should it be so occurrences(joined, "" giveth digit) should it not be 1 {
+            render Nay;
+        }
+        digit shall be digit giveth 1;
+    } shall be
+    render Aye;
+}
+
+By order of the king main() {
+    Should it be so is_fascinating(number) {
+        Hearye number giveth " is a fascinating number";
+    }
+    Lest it be {
+        Hearye number giveth " is not a fascinating number";
+    }
+    render 0;
+}

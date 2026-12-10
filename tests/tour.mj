@@ -1,0 +1,76 @@
+aside A tour of every feature of His Majesty's Programming Language.
+
+behold count treasury shall be 100;        aside a global variable
+
+By order of the king scroll rank(count gold) {
+    Should it be so gold may be superior to 1000 {
+        render "duke";
+    }
+    Lest it be should it be so gold may be superior to 100 {
+        render "knight";
+    }
+    Lest it be should it be so gold is superior to 0 {
+        render "peasant";
+    }
+    Lest it be {
+        render "beggar";
+    }
+}
+
+By order of the king tax(count amount) {
+    treasury shall be treasury giveth amount;   aside changes the global
+}
+
+By order of the king main() {
+    Hearye "-- arithmetic --";
+    Hearye 2 giveth 3 multiplien 4;            aside 14: multiplien first
+    Hearye (2 giveth 3) multiplien 4;          aside 20: parentheses
+    Hearye 10 taketh 4 taketh 3;               aside 3: left-associative
+    Hearye 17 deven 5;                         aside 3
+    Hearye 17 leaveth 5;                       aside 2
+    Hearye -7 deven 2;                         aside -3: truncates toward 0
+    Hearye -7 leaveth 2;                       aside -1
+
+    Hearye "-- relational and logical --";
+    Hearye 3 should it be 3;
+    Hearye 3 should it not be 3;
+    Hearye 5 is superior to 2 and eke 2 is superior to 5;
+    Hearye 5 is superior to 2 or mayhap 2 is superior to 5;
+    Hearye nary Aye;
+    Hearye 4 is inferior to 5;
+    Hearye 5 may be inferior to 5;
+    Hearye 6 may be superior to 7;
+
+    Hearye "-- scrolls --";
+    behold scroll name shall be "Arthur";
+    Hearye "King " giveth name giveth " the " giveth 1 giveth "st";
+    Hearye measure of name;
+    Hearye rune of name at 0;
+    Hearye rune of name at (measure of name taketh 1);  aside last rune
+
+    Hearye "-- else-if chain --";
+    Hearye rank(5000);
+    Hearye rank(500);
+    Hearye rank(5);
+    Hearye rank(0);
+
+    Hearye "-- loops and scope --";
+    behold count i shall be 1;
+    behold count total shall be 0;
+    yea though i may be inferior to 5 {
+        behold count square shall be i multiplien i;   aside block-local
+        total shall be total giveth square;
+        i shall be i giveth 1;
+    } shall be
+    Hearye "Sum of squares 1..5 = " giveth total;
+
+    behold count treasury shall be 7;          aside local, shadows the global
+    tax(50);                                   aside tax changes the global
+    Hearye "Local treasury: " giveth treasury; aside still 7
+    Hearye "Global treasury: " giveth royal_treasury();
+    render 0;
+}
+
+By order of the king count royal_treasury() {
+    render treasury;                           aside functions see globals
+}

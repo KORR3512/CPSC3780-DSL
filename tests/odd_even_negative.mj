@@ -1,0 +1,16 @@
+aside Program 2: Odd or Even
+aside Features: modulus (leaveth), conditional (Should it be so / Lest it be)
+aside The input is hard-coded: change the number below to try another.
+aside Edge cases worth showing: 0 (even) and -7 (odd).
+
+behold count number shall be -7;
+
+By order of the king main() {
+    Should it be so number leaveth 2 should it be 0 {
+        Hearye number giveth " is even";
+    }
+    Lest it be {
+        Hearye number giveth " is odd";
+    }
+    render 0;
+}

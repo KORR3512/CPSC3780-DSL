@@ -1,0 +1,31 @@
+-- arithmetic --
+14
+20
+3
+3
+2
+-3
+-1
+-- relational and logical --
+Aye
+Nay
+Nay
+Aye
+Nay
+Aye
+Aye
+Nay
+-- scrolls --
+King Arthur the 1st
+6
+A
+r
+-- else-if chain --
+duke
+knight
+peasant
+beggar
+-- loops and scope --
+Sum of squares 1..5 = 55
+Local treasury: 7
+Global treasury: 150

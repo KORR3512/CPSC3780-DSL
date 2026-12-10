@@ -5,6 +5,7 @@
 from environment import Environment
 from expression import Expression
 from royal_error import RoyalError
+from values import kind_of
 
 class StringLength(Expression):
     """! @brief Gets the length of string.
@@ -24,5 +25,6 @@ class StringLength(Expression):
         """
         s = self._str.interpret(env)
         if not isinstance(s, str):
-            raise RoyalError("String length requires a string expression at line: ", self._line)
+            raise RoyalError(
+                f"Only a scroll hath a measure, not {kind_of(s)}", self._line)
         return len(s)
